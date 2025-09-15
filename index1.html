@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        class Dog {
+            constructor(name, breed, age) {
+                this.name = name;
+                this.breed = breed;
+                this.age = age;
+            }
+
+            bark() {
+                alert(`${this.name} says: Woof!`);
+            }
+
+            info() {
+                alert(`Name: ${this.name}, Breed: ${this.breed}, Age: ${this.age} years`);
+            }
+        }
+    
+        let breeds = [
+            "Japanese Spitz", "Shih Tzu", "Kangal Shepherd", "Labrador Retriever",
+            "German Shepherd", "Golden Retriever", "Bulldog", "Poodle",
+            "Beagle", "Rottweiler", "Dachshund", "Siberian Husky", "Boxer"
+        ];
+
+        let dogs = [];
+
+        for (let i = 0; i < breeds.length; i++) {
+            let name = `Dog${i + 1}`; 
+            let age = Math.floor(Math.random() * 10) + 1; 
+            let dog = new Dog(name, breeds[i], age);
+            dogs.push(dog);
+        }
+       
+        alert("Dog Objects:");
+        for (let dog of dogs) {
+            dog.info();
+            dog.bark();
+            alert('Next Dog');
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SET NUMBER FIVE</title>
+</head>
+<body>
+    <script>
+        //part 1
+        //task 1
+        function startTrip(){
+            console.log("Trip planning started");
+        }
+
+        //task 2
+        function calculateMiles(){
+            let day1 = 120;
+            let day2 = 180;
+            let totalMiles = day1 + day2;
+            console.log("Total miles traveled: " + totalMiles);
+        }
+
+        //task 3
+        console.log("Starting the trip...");
+        startTrip();
+        calculateMiles();
+
+
+        //part 2
+        //task 1
+
+        function bookFlight(destination, days){
+            console.log("Flight booked to " + destination + " for " + days + " days.")
+        }
+
+        //task 2
+
+        bookFlight("Paris", 5);
+        bookFlight("New York", 7);
+        bookFlight("Tokyo", 10);
+
+        //task 3
+
+        function unknownDestination(destination){
+            if(destination === "Paris" || destination === "New York" || destination === "Tokyo"){
+                console.log("Destination " + destination + " is known.");
+            } else {
+                console.log("Destination " + destination + " is unknown.");
+            }
+        }
+        unknownDestination("China");
+
+        //part 3
+        //task 1
+
+       function hotelCost(nights) {
+           return nights * 100;
+        }
+
+        //task 2
+
+        let costForStay = hotelCost(10);
+           console.log("Hotel cost for 10 nights:", costForStay);
+
+        //task 3
+
+        function isBudgetExceeded(cost, budget) {
+            return cost > budget;
+        }
+
+        //task 4
+
+        console.log("Is budget exceeded (1200, 1000)?", isBudgetExceeded(1200, 1000));
+        console.log("Is budget exceeded (800, 1500)?", isBudgetExceeded(800, 1500));   
+
+        //part 4
+        // Task 1
+        function multiplyExpenses(expense, days) {
+            return expense * days;
+       }
+
+       // Task 2
+        function tripTotal(expense, days) {
+            const baseTotal = multiplyExpenses(expense, days);
+            const serviceFee = baseTotal * 0.10;
+            return baseTotal + serviceFee;
+
+     }
+
+       // Task 3
+       console.log(tripTotal(200, 5));
+       
+
+       //part 5
+       // Task 1
+       let planner = "Travel Planner";
+
+
+       // Task 2
+       function printPlanner() {
+           console.log(planner); 
+           let tripType = "Adventure"; 
+           console.log(tripType);
+        }
+
+        printPlanner();
+
+        // Task 3
+        console.log(tripType); 
+
+        //task 4
+        //Based on my observation about scope sir, I would say that the variable 'planner' 
+        // is in the global scope, so it can be accessed from anywhere in the code. 
+        // The variable 'tripType', however, is in the local scope of the function 'printPlanner', 
+        // so it cannot be accessed outside of that function. 
+        // Therefore, trying to log 'tripType' outside of its function will result in an error.
+
+        //part 6
+        // Task 1
+        console.log(destination); 
+        var destination = "Paris";
+
+
+    </script>
+</body>
+</html>
