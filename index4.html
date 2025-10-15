@@ -1,0 +1,81 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Tree Exploration</title>
+</head>
+<body>
+    <h1 id="title">Welcome to DOM Tree Exploration lab</h1>
+    <p class="content" style="text-align: center; color: hotpink;">This is a paragraph inside the body</p>
+    <div>
+        <p style="text-align: center; color: green;">This is another paragraph inside a div</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <button onclick="addBtn()">Add Paragraph</button>
+        <button onclick="deleteBtn()">Delete First Paragraph</button>
+    </div>
+
+    <form onsubmit="handleFormSubmission(event)" style="margin-top: 20px; text-align: center;">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+        <button type="submit">Submit</button>
+
+    <script>
+
+    console.log(document.getElementById("title"));
+    console.log(document.getElementsByClassName("content"));
+    console.log(document.querySelector("p"));
+    console.log(document.querySelectorAll("p"));
+
+    const title = document.getElementById("title");
+    title.style.color = "blue";
+    title.style.fontFamily = "Arial, sans-serif";
+    title.style.fontSize = "36px";
+    title.style.marginTop = "20px";
+    title.style.marginBottom = "20px";
+    title.style.textAlign = "center";
+    
+    function addBtn() {
+        const newParagraph = document.createElement("p");
+        newParagraph.textContent = "This is a newly added paragraph.";
+        newParagraph.style.textAlign = "center";
+        newParagraph.style.color = "purple";
+        newParagraph.style.fontSize = "20px";
+        document.body.appendChild(newParagraph);
+    }
+
+    function deleteBtn() {
+        const firstParagraph = document.querySelector("p");
+        if (firstParagraph) {
+            firstParagraph.remove();
+        } else {
+            alert("No paragraphs left to delete!");
+        }
+    }
+    
+    window.addEventListener('keydown', (event) => {
+        console.log('Key pressed:', event.key);
+    });
+
+    window.addEventListener('mousemove', (event) => {
+        console.log(`Mouse moved to:, X:  ${event.clientX}, Y: ${event.clientY}`);
+    });
+
+    function handleFormSubmission(event) {
+        event.preventDefault();
+
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData.entries());
+        console.log('Form Data Submitted:', data);
+    }
+
+
+    </script>
+    
+</body>
+</html>
